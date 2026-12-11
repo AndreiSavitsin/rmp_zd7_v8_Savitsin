@@ -16,6 +16,8 @@
     <string name="Client">Клиент:</string>
     <string name="Edit">Редактирование</string>
     <string name="Save">Сохранить</string>
+    <string name="Add">Добавить</string>
+    <string name="Del">Удалить</string>
     <string-array name="mode">
         <item>Работник</item>
         <item>Клиент</item>

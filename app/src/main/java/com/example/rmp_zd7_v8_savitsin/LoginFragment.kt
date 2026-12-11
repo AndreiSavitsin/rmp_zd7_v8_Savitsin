@@ -114,6 +114,12 @@ class LoginFragment : Fragment() {
                     .addToBackStack(null)
                     .commit()
             }
+            2 -> {
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container_view, ListInfoFragment())
+                    .addToBackStack(null)
+                    .commit()
+            }
             else -> {
                 Toast.makeText(requireContext(), "Выберите режим", Toast.LENGTH_SHORT).show()
             }

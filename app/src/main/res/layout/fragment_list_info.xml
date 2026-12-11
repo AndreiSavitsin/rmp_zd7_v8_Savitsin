@@ -3,8 +3,62 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ListInfoFragment">
+    tools:context=".ListInfoFragment"
+    android:background="@color/wheat">
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:text="Каталог мебели"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="30dp"
+        android:textSize="24sp"/>
 
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="80dp"
+        android:layout_marginLeft="10dp"
+        android:background="@drawable/button"
+        android:text="@string/Add"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:id="@+id/btnAdd"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="80dp"
+        android:layout_marginLeft="140dp"
+        android:background="@drawable/button"
+        android:text="Редактировать"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:id="@+id/btnEdit"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="80dp"
+        android:layout_marginLeft="270dp"
+        android:background="@drawable/button"
+        android:text="@string/Del"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:id="@+id/btnDel"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="180dp"/>
 
 </RelativeLayout>
