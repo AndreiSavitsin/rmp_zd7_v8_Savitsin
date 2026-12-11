@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">rmp_zd7_v8_Savitsin</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="furniture">Мебель</string>
+    <string name="Authorization">Авторизация</string>
+    <string name="InputLogin">Введите логин</string>
+    <string name="InputPass">Введите пароль</string>
+    <string name="modeWork">Выберите режим работы</string>
+    <string name="DetailFurniture">Детали мебели:</string>
+    <string name="orderNum">Номер заказа:</string>
+    <string name="TypeFurniture">Тип мебели:</string>
+    <string name="ItemsFurniture">Предмет мебели:</string>
+    <string name="DetailSpec">Характеристика детали:</string>
+    <string name="supplier">Поставщик:</string>
+    <string name="Client">Клиент:</string>
+    <string name="Edit">Редактирование</string>
+    <string name="Save">Сохранить</string>
+    <string-array name="mode">
+        <item>Работник</item>
+        <item>Клиент</item>
+        <item>Поставщик</item>
+    </string-array>
+</resources>

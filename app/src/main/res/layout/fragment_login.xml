@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".LoginFragment"
+    android:background="@color/wheat">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="30dp"
+        android:layout_centerHorizontal="true"
+        android:orientation="horizontal">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/furniture"
+        android:textSize="24sp"
+        android:layout_margin="5dp"/>
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/sofa2"/>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/Authorization"
+        android:layout_centerHorizontal="true"
+        android:textSize="30sp"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="130dp"/>
+
+    <EditText
+        android:paddingLeft="10dp"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:hint="@string/InputLogin"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="200dp"
+        android:background="@drawable/back"
+        android:id="@+id/etInputLogin"/>
+
+    <EditText
+        android:paddingLeft="10dp"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:hint="@string/InputPass"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="270dp"
+        android:background="@drawable/back"
+        android:id="@+id/etInputPass"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="350dp"
+        android:text="@string/modeWork"
+        android:textSize="20sp"/>
+
+    <Spinner
+        android:background="@drawable/back"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:entries="@array/mode"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="400dp"
+        android:id="@+id/spinMode"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:background="@drawable/button"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="500dp"
+        android:text="Войти"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:id="@+id/btnLogin"/>
+
+</RelativeLayout>
