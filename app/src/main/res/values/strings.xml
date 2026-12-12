@@ -23,4 +23,9 @@
         <item>Клиент</item>
         <item>Поставщик</item>
     </string-array>
+    <string-array name="group_modes">
+        <item>Без группировки</item>
+        <item>По типу мебели</item>
+        <item>По типу детали</item>
+    </string-array>
 </resources>

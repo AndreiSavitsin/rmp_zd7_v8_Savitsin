@@ -4,6 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
+// Сущность предмета мебели
 @Entity(tableName = "furniture")
 data class Furniture(
     @PrimaryKey(autoGenerate = true)
@@ -15,15 +16,9 @@ data class Furniture(
     @ColumnInfo(name = "itemsFurniture")
     var itemsFurniture: String,
 
-    @ColumnInfo(name = "partTypes")
-    var partTypes: String,
-
-    @ColumnInfo(name = "partSpecifications")
-    var partSpecification: String,
-
-    @ColumnInfo(name = "partsSuppliers")
-    var partsSuppliers: String,
-
     @ColumnInfo(name = "client")
-    var client: String
+    var client: String,
+
+    @ColumnInfo(name = "imageUrl")
+    var imageUrl: String = ""
 )
