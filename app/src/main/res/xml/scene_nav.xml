@@ -3,75 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <ConstraintSet android:id="@+id/start">
-        <Constraint
-            android:id="@+id/card1"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="4dp"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/card2"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-        <Constraint
-            android:id="@+id/card2"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/card1"
-            app:layout_constraintEnd_toStartOf="@id/card3"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-        <Constraint
-            android:id="@+id/card3"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/card2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+        <Constraint android:id="@+id/card1" android:layout_width="100dp" android:layout_height="50dp" android:layout_marginStart="16dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+        <Constraint android:id="@+id/card2" android:layout_width="100dp" android:layout_height="50dp" android:layout_marginStart="16dp" app:layout_constraintStart_toEndOf="@id/card1" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+        <Constraint android:id="@+id/card3" android:layout_width="100dp" android:layout_height="50dp" android:layout_marginStart="16dp" app:layout_constraintStart_toEndOf="@id/card2" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
     </ConstraintSet>
 
     <ConstraintSet android:id="@+id/end">
-        <Constraint
-            android:id="@+id/card1"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="4dp"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/card2"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-        <Constraint
-            android:id="@+id/card2"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/card1"
-            app:layout_constraintEnd_toStartOf="@id/card3"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-        <Constraint
-            android:id="@+id/card3"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/card2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+        <Constraint android:id="@+id/card1" android:layout_width="100dp" android:layout_height="50dp" android:layout_marginStart="66dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+        <Constraint android:id="@+id/card2" android:layout_width="100dp" android:layout_height="50dp" android:layout_marginStart="66dp" app:layout_constraintStart_toEndOf="@id/card1" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
+        <Constraint android:id="@+id/card3" android:layout_width="100dp" android:layout_height="50dp" android:layout_marginStart="66dp" app:layout_constraintStart_toEndOf="@id/card2" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
     </ConstraintSet>
 
     <Transition
@@ -81,7 +21,7 @@
         app:duration="300">
         <OnSwipe
             app:dragDirection="dragRight"
-            app:touchAnchorId="@id/card1" />
+            app:touchAnchorId="@id/card1"
+            app:touchAnchorSide="right" />
     </Transition>
-
 </MotionScene>

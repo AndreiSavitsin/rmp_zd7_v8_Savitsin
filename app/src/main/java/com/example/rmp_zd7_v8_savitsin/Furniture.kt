@@ -19,6 +19,9 @@ data class Furniture(
     @ColumnInfo(name = "client")
     var client: String,
 
+    @ColumnInfo(name = "supplier")
+    var supplier: String = "",
+
     @ColumnInfo(name = "imageUrl")
     var imageUrl: String = ""
 )
