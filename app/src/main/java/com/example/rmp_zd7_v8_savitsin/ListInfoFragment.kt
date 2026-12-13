@@ -96,14 +96,18 @@ class ListInfoFragment : Fragment() {
         }
     }
 
-    // Загружает данные из БД
+    // Загружает данные из БД с учетом группировки
     private fun loadData(query: String, groupMode: Int) {
         val db = AppDatabase.get(requireContext())
         CoroutineScope(Dispatchers.IO).launch {
             val flow: Flow<List<Furniture>> = if (query.isNotEmpty()) {
                 db.furnitureDao().searchBySupplier(query)
             } else {
-                db.furnitureDao().getAll()
+                when (groupMode) {
+                    1 -> db.furnitureDao().getGroupedByType()
+                    2 -> db.furnitureDao().getGroupedByPartType()
+                    else -> db.furnitureDao().getAll()
+                }
             }
             flow.collectLatest { list ->
                 if (isAdded && activity != null) requireActivity().runOnUiThread { adapter.submitList(list) }

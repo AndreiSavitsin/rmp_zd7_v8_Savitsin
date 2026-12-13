@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.AppCompatButton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -24,11 +25,12 @@ class ManageFragment : Fragment() {
     private lateinit var containerClients: LinearLayout
     private lateinit var containerTypes: LinearLayout
 
+    // Создает View фрагмента
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_manage, container, false)
     }
 
-    // Инициализация UI и загрузка данных для всех трех справочников
+    // Инициализирует UI и загружает данные для всех трех справочников
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -41,45 +43,81 @@ class ManageFragment : Fragment() {
 
         val db = AppDatabase.get(requireContext())
 
+        // Загрузка типов мебели
         CoroutineScope(Dispatchers.IO).launch {
             db.furnitureDao().getAllTypes().collectLatest { list ->
                 if (isAdded && activity != null) {
                     requireActivity().runOnUiThread {
                         containerTypes.removeAllViews()
                         list.forEach { type ->
-                            addRow(containerTypes, type.name) {
-                                CoroutineScope(Dispatchers.IO).launch { db.furnitureDao().deleteType(type) }
-                            }
+                            addRow(
+                                container = containerTypes,
+                                text = type.name,
+                                editValue = type.name,
+                                onEdit = { newName ->
+                                    CoroutineScope(Dispatchers.IO).launch {
+                                        db.furnitureDao().updateType(type.copy(name = newName))
+                                    }
+                                },
+                                onDelete = {
+                                    CoroutineScope(Dispatchers.IO).launch { db.furnitureDao().deleteType(type) }
+                                }
+                            )
                         }
                     }
                 }
             }
         }
 
+        // Загрузка поставщиков
         CoroutineScope(Dispatchers.IO).launch {
             db.supplierDao().getAll().collectLatest { list ->
                 if (isAdded && activity != null) {
                     requireActivity().runOnUiThread {
                         containerSuppliers.removeAllViews()
                         list.forEach { supplier ->
-                            addRow(containerSuppliers, supplier.name) {
-                                CoroutineScope(Dispatchers.IO).launch { db.supplierDao().delete(supplier) }
-                            }
+                            addRow(
+                                container = containerSuppliers,
+                                text = supplier.name,
+                                editValue = supplier.name,
+                                onEdit = { newName ->
+                                    CoroutineScope(Dispatchers.IO).launch {
+                                        db.supplierDao().update(supplier.copy(name = newName))
+                                    }
+                                },
+                                onDelete = {
+                                    CoroutineScope(Dispatchers.IO).launch { db.supplierDao().delete(supplier) }
+                                }
+                            )
                         }
                     }
                 }
             }
         }
 
+        // Загрузка клиентов
         CoroutineScope(Dispatchers.IO).launch {
             db.clientDao().getAll().collectLatest { list ->
                 if (isAdded && activity != null) {
                     requireActivity().runOnUiThread {
                         containerClients.removeAllViews()
                         list.forEach { client ->
-                            addRow(containerClients, "${client.name} (Скидка: ${client.discount}%)") {
-                                CoroutineScope(Dispatchers.IO).launch { db.clientDao().delete(client) }
-                            }
+                            addRow(
+                                container = containerClients,
+                                text = "${client.name} (Скидка: ${client.discount}%)",
+                                editValue = "${client.name} ${client.discount}",
+                                onEdit = { newValue ->
+                                    val parts = newValue.split(" ")
+                                    val newName = parts.getOrNull(0) ?: client.name
+                                    val newDiscount = parts.getOrNull(1)?.toIntOrNull() ?: client.discount
+                                    CoroutineScope(Dispatchers.IO).launch {
+                                        db.clientDao().update(client.copy(name = newName, discount = newDiscount))
+                                    }
+                                },
+                                onDelete = {
+                                    CoroutineScope(Dispatchers.IO).launch { db.clientDao().delete(client) }
+                                }
+                            )
                         }
                     }
                 }
@@ -117,8 +155,14 @@ class ManageFragment : Fragment() {
         }
     }
 
-    // Создает строку списка (текст + кнопка "Удалить") и добавляет ее в контейнер
-    private fun addRow(container: LinearLayout, text: String, onDelete: () -> Unit) {
+    // Создает строку списка (текст + кнопки "Изм" и "Удалить" в стиле приложения)
+    private fun addRow(
+        container: LinearLayout,
+        text: String,
+        editValue: String,
+        onEdit: (String) -> Unit,
+        onDelete: () -> Unit
+    ) {
         val row = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -132,9 +176,34 @@ class ManageFragment : Fragment() {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
 
-        val btnDel = Button(requireContext()).apply {
+        val btnEdit = AppCompatButton(requireContext()).apply {
+            this.text = "Изм"
+            textSize = 12f
+            setTextColor(requireContext().getColor(R.color.white))
+            setBackgroundResource(R.drawable.button)
+            minHeight = 0
+            minimumHeight = 0
+            layoutParams = LinearLayout.LayoutParams(150, LinearLayout.LayoutParams.WRAP_CONTENT)
+            setOnClickListener {
+                val input = EditText(requireContext())
+                input.setText(editValue)
+                AlertDialog.Builder(requireContext())
+                    .setTitle("Редактировать")
+                    .setView(input)
+                    .setPositiveButton("Сохранить") { _, _ ->
+                        onEdit(input.text.toString())
+                    }.setNegativeButton("Отмена", null).show()
+            }
+        }
+
+        val btnDel = AppCompatButton(requireContext()).apply {
             this.text = "Удалить"
             textSize = 12f
+            setTextColor(requireContext().getColor(R.color.white))
+            setBackgroundResource(R.drawable.button)
+            minHeight = 0
+            minimumHeight = 0
+            layoutParams = LinearLayout.LayoutParams(250, LinearLayout.LayoutParams.WRAP_CONTENT)
             setOnClickListener {
                 AlertDialog.Builder(requireContext())
                     .setTitle("Удалить?")
@@ -145,6 +214,7 @@ class ManageFragment : Fragment() {
         }
 
         row.addView(tv)
+        row.addView(btnEdit)
         row.addView(btnDel)
         container.addView(row)
     }

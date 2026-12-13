@@ -26,6 +26,19 @@ interface FurnitureDao {
     @Query("SELECT * FROM furniture ORDER BY orderNumber DESC")
     fun getAll(): Flow<List<Furniture>>
 
+    // Сортировка по типу мебели (по названию)
+    @Query("SELECT * FROM furniture ORDER BY typeFurniture ASC")
+    fun getGroupedByType(): Flow<List<Furniture>>
+
+    // Сортировка по типу детали (через JOIN с таблицей parts)
+    @Query("""
+        SELECT DISTINCT furniture.* FROM furniture 
+        INNER JOIN furniture_part_cross_ref ON furniture.orderNumber = furniture_part_cross_ref.orderNumber 
+        INNER JOIN parts ON furniture_part_cross_ref.partId = parts.id 
+        ORDER BY parts.name ASC
+    """)
+    fun getGroupedByPartType(): Flow<List<Furniture>>
+
     // Ищет мебель по имени поставщика через JOIN
     @Query("""
         SELECT DISTINCT furniture.* FROM furniture 

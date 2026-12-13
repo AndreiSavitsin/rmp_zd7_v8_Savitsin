@@ -20,11 +20,15 @@
             android:gravity="center"
             android:layout_marginBottom="20dp"/>
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAddType"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Добавить тип мебели"/>
+            android:layout_height="50dp"
+            android:background="@drawable/button"
+            android:text="Добавить тип мебели"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="18sp"/>
 
         <LinearLayout
             android:id="@+id/containerTypes"
@@ -33,11 +37,15 @@
             android:orientation="vertical"
             android:layout_marginBottom="20dp"/>
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAddSupplier"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Добавить поставщика"/>
+            android:layout_height="50dp"
+            android:background="@drawable/button"
+            android:text="Добавить поставщика"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="18sp"/>
 
         <LinearLayout
             android:id="@+id/containerSuppliers"
@@ -46,11 +54,15 @@
             android:orientation="vertical"
             android:layout_marginBottom="20dp"/>
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAddClient"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Добавить клиента"/>
+            android:layout_height="50dp"
+            android:background="@drawable/button"
+            android:text="Добавить клиента"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="18sp"/>
 
         <LinearLayout
             android:id="@+id/containerClients"

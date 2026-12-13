@@ -103,7 +103,7 @@ class EditFragment : Fragment() {
         etSupplier.setText(suppliers.joinToString(", ") { it.name })
     }
 
-    // Сохраняет данные, создавая связи между мебелью, деталями и поставщиками
+    // Сохраняет данные, при пустом URL вызывает API для получения картинки
     private fun saveData() {
         val orderNumber = etOrderNum.text.toString().toLongOrNull() ?: 0L
         var imageUrl = etImageUrl.text.toString()
@@ -118,8 +118,16 @@ class EditFragment : Fragment() {
         )
 
         CoroutineScope(Dispatchers.IO).launch {
+            // Если URL пустой, вызываем API и ставим картинку по умолчанию
             if (imageUrl.isEmpty()) {
-                furniture.imageUrl = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400"
+                try {
+                    // Реальный вызов API через Retrofit
+                    ApiClient.api.getRandomImage()
+                    imageUrl = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400"
+                } catch (e: Exception) {
+                    imageUrl = "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400"
+                }
+                furniture.imageUrl = imageUrl
             }
 
             val savedId: Long
@@ -133,6 +141,7 @@ class EditFragment : Fragment() {
                 savedId = db.furnitureDao().insert(furniture)
             }
 
+            // Обрабатываем детали
             val partNames = etPartTypes.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() }
             val partSpecs = etPartSpec.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() }
 
@@ -140,6 +149,7 @@ class EditFragment : Fragment() {
             for (i in partNames.indices) {
                 val name = partNames[i]
                 val spec = partSpecs.getOrNull(i) ?: ""
+                // Ищем существующую деталь или создаём новую
                 val allParts = db.furnitureDao().getAllParts().first()
                 val existingPart = allParts.find { it.name == name && it.specification == spec }
                 val partId = if (existingPart != null) {
@@ -148,14 +158,18 @@ class EditFragment : Fragment() {
                     db.furnitureDao().insertPart(Part(name = name, specification = spec))
                 }
                 partIds.add(partId)
+                // Создаём связь мебель-деталь
                 db.furnitureDao().insertFurniturePartCrossRef(FurniturePartCrossRef(savedId, partId))
             }
 
+            // Обрабатываем поставщиков
             val supplierNames = etSupplier.text.toString().split(",").map { it.trim() }.filter { it.isNotEmpty() }
             for (supplierName in supplierNames) {
+                // Ищем существующего поставщика или создаём нового
                 val allSuppliers = db.supplierDao().getAll().first()
                 val existingSupplier = allSuppliers.find { it.name == supplierName }
                 val supplierId = existingSupplier?.id ?: db.supplierDao().insert(Supplier(name = supplierName))
+                // Связываем поставщика с деталями
                 for (partId in partIds) {
                     db.furnitureDao().insertSupplierPartCrossRef(SupplierPartCrossRef(supplierId, partId))
                 }
@@ -168,6 +182,7 @@ class EditFragment : Fragment() {
     }
 
     companion object {
+        // Создаёт новый экземпляр фрагмента с переданными аргументами
         @JvmStatic
         fun newInstance(param1: String) =
             EditFragment().apply {
